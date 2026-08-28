@@ -1,0 +1,25 @@
+rootProject.name = 'cic-order-service'
+
+dependencyResolutionManagement {
+
+    repositoriesMode.set(RepositoriesMode.FAIL_ON_PROJECT_REPOS)
+
+    repositories {
+        maven {
+            url 'http://10.16.16.242:8081/repository/maven-releases/'
+
+//            url = uri("http://103.20.144.134:8081/repository/cic-common/")
+            allowInsecureProtocol = true
+            credentials {
+                username = providers.gradleProperty("nexusUsername")
+                        .orElse("admin")
+                        .orNull
+                password = providers.gradleProperty("nexusPassword")
+                        .orElse("Abcd@1234")
+                        .orNull
+            }
+        }
+
+        mavenCentral()
+    }
+}

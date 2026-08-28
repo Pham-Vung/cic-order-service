@@ -1,0 +1,12 @@
+spring:
+  datasource:
+    url: ${DB_URL:jdbc:oracle:thin:@//10.16.16.191:1521/PDB01}
+    username: ${DB_USERNAME:CIC_TEST}
+    password: ${DB_PASSWORD:CIC_TEST}
+    driver-class-name: oracle.jdbc.OracleDriver
+
+keycloak:
+  token-url: ${KEY_CLOAK_TOKEN_URL:http://10.16.16.219:8080/realms/CIC-CORE/protocol/openid-connect/token}
+  client-id: ${KEY_CLOAK_CLIENT_ID:cic-core-test}
+  client-secret: ${KEY_CLOAK_CLIENT_SECRET:htbTxgwxHy7S6cXqdOLTQO6P3ATUD70k}
+  redirect-uri: ${KEY_CLOAK_REDIRECT_URI:http://10.16.16.161:8080}

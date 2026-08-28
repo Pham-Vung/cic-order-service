@@ -1,0 +1,194 @@
+spring:
+  mvc:
+    servlet:
+      path: ${SERVER_CTX_PATH:/order}
+  application:
+    name: cic-order-service
+
+  servlet:
+    multipart:
+      max-file-size: 500MB
+      max-request-size: 500MB
+
+  datasource:
+    url: ${DB_URL:jdbc:oracle:thin:@//10.16.16.191:1521/PDB01}
+    username: ${DB_USERNAME:CIC_USER_DEV}
+    password: ${DB_PASSWORD:CIC_USER_DEV}
+    driver-class-name: oracle.jdbc.OracleDriver
+    hikari:
+      maximum-pool-size: 20
+      minimum-idle: 5
+      connection-timeout: 30000
+      idle-timeout: 600000
+      max-lifetime: 1800000
+
+  jpa:
+    database-platform: org.hibernate.dialect.OracleDialect
+    hibernate:
+      ddl-auto: none
+    show-sql: ${JPA_SHOW_SQL:false}
+    properties:
+      hibernate:
+        format_sql: false
+        use_sql_comments: false
+        jdbc:
+          time_zone: ${DB_TIMEZONE:Asia/Ho_Chi_Minh}
+
+  mail:
+    host: smtp.gmail.com
+    port: 587
+    username: ${EMAIL_USERNAME:kien2781@gmail.com}
+    password: ${EMAIL_PASSWORD:hrbm wpue dicv vjfv}
+    properties:
+      mail:
+        smtp:
+          auth: true
+          starttls:
+            enable: true
+            required: true
+          connectiontimeout: 5000
+          timeout: 5000
+          writetimeout: 5000
+    protocol: smtp
+    default-encoding: UTF-8
+    test-connection: false
+
+  thymeleaf:
+    prefix: classpath:/templates/
+    suffix: .html
+    mode: HTML
+    encoding: UTF-8
+
+server:
+  port: ${SERVER_PORT:8083}
+
+springdoc:
+  api-docs:
+    path: /api-docs
+  swagger-ui:
+    path: /swagger-ui.html
+    enabled: true
+    try-it-out-enabled: true
+  openapi:
+    info:
+      title: CIC Order Service API
+#      description: API for IAM — users, roles, groups, functions, positions, authentication
+      version: 1.0.0
+
+keycloak:
+  token-url: ${KEY_CLOAK_TOKEN_URL:http://10.16.16.219:8080/realms/CIC-CORE/protocol/openid-connect/token}
+  client-id: ${KEY_CLOAK_CLIENT_ID:cic-core}
+  client-secret: ${KEY_CLOAK_CLIENT_SECRET:TekmgXj1wdxMwVFjA5Bs9opEU2PaYC0e}
+  redirect-uri: ${KEY_CLOAK_REDIRECT_URI:http://10.16.16.151:8080}
+
+sso:
+  oauth2:
+    code-header: code
+
+security:
+  bypass-paths:
+    - /swagger-ui/**
+    - /api-docs/**
+    - /swagger-resources/**
+    - /webjars/**
+    - /v1/auth/**
+    - /swagger-ui.html
+    - /actuator/health
+    - /actuator/info
+    - /v1/auth/gain-access
+
+app:
+  log-request-http: true
+  application-short-name: CUS
+  application-context-name: cic-order-service
+  response-wrap:
+    enabled: true
+    exclude-path-patterns:
+      - /actuator/**
+      - /v3/api-docs/**
+      - /swagger-ui/**
+
+application:
+  password-reset-url: ${PASSWORD_RESET_URL:http://10.16.16.151:8085/vi/quen-mat-khau}
+  version:
+    v1: api/v1
+    v2: api/v2
+  path:
+    base:
+      private: /private/${application.version.v1}
+      public: /public/${application.version.v1}
+      private-v2: /private/${application.version.v2}
+  minio:
+    enable: true
+    access-key: ${MINIO_ACCESS_KEY:P6zzWmr1crdZJq7UepQ5}
+    secret-key: ${MINIO_SECRET_KEY:SnfaKylGsERL2DAd4vqGPMo8QnB7jax2CDEoO6bV}
+    url: ${MINIO_URL:http://10.16.16.212:9000}
+    bucket-public: ${MINIO_BUCKET_PUBLIC:cic-public}
+    bucket-private: ${MINIO_BUCKET_PRIVATE:cic-private}
+    connect-timeout: ${MINIO_CONNECT_TIMEOUT:30000}
+    write-timeout: ${MINIO_WRITE_TIMEOUT:60000}
+    read-timeout: ${MINIO_READ_TIMEOUT:60000}
+
+management:
+  server:
+    port: 8081
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+  endpoint:
+    health:
+      show-details: never
+  health:
+    mail:
+      enabled: false
+    redis:
+      enabled: false
+    camunda:
+      enabled: false
+
+# IAM service — không chạy Zeebe worker; Camunda starter đến từ cic-core-common
+camunda:
+  client:
+    enabled: ${CAMUNDA_CLIENT_ENABLED:true}
+    mode: self-managed
+    grpc-address: ${CAMUNDA_CLIENT_GRPC_ADDRESS:http://10.16.16.178:32650}
+    rest-address: ${CAMUNDA_CLIENT_REST_ADDRESS:http://10.16.16.178:32080}
+    auth:
+      username: ${CAMUNDA_CLIENT_USERNAME:demo}
+      password: ${CAMUNDA_CLIENT_PASSWORD:demo}
+    prefer-rest-over-grpc: false
+    request-timeout: PT60S
+    keep-alive: 45000
+    worker:
+      defaults:
+        enabled: ${CAMUNDA_WORKERS_ENABLED:true}
+        max-jobs-active: 16
+        name: cic-order-worker
+        request-timeout: PT60S
+        auto-complete: false
+        threads: 5
+
+logging:
+  level:
+    root: INFO
+    vn.gov.cic.cicorderservice: DEBUG
+    vn.gov.cic.cicorderservice.domain.service: DEBUG
+  pattern:
+    console: "%d{yyyy-MM-dd HH:mm:ss.SSS} %-5level [%thread] %logger{36} - %msg%n"
+  file:
+    name: logs/cic-order-service.log
+
+grpc:
+  server:
+    port: ${GRPC_SERVER_PORT:9091}
+  client:
+    system-service:
+      address: ${SYS_SERVICE_GRPC:static://cic-system-service-develop.develop.svc.cluster.local:9091}
+      negotiation-type: plaintext
+    master-data-service:
+      address: ${MASTER_DATA_SERVICE:static://10.16.16.214:31999}
+      negotiation-type: plaintext
+    ems-service:
+      address: ${EMS_SERVICE:static://10.16.16.214:31618}
+      negotiation-type: plaintext
