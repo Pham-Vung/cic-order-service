@@ -25,10 +25,10 @@ import vn.gov.cic.cicorderservice.domain.entity.primary.InquiryOrder;
 import vn.gov.cic.cicorderservice.domain.entity.primary.InquirySubject;
 import vn.gov.cic.cicorderservice.domain.entity.primary.Order;
 import vn.gov.cic.cicorderservice.domain.entity.primary.OrderFile;
-import vn.gov.cic.cicorderservice.domain.repository.primary.InquiryOrderRepository;
-import vn.gov.cic.cicorderservice.domain.repository.primary.InquirySubjectRepository;
-import vn.gov.cic.cicorderservice.domain.repository.primary.OrderFileRepository;
-import vn.gov.cic.cicorderservice.domain.repository.primary.OrderRepository;
+import vn.gov.cic.cicorderservice.infrastructure.repository.primary.InquiryOrderRepository;
+import vn.gov.cic.cicorderservice.infrastructure.repository.primary.InquirySubjectRepository;
+import vn.gov.cic.cicorderservice.infrastructure.repository.primary.OrderFileRepository;
+import vn.gov.cic.cicorderservice.infrastructure.repository.primary.OrderRepository;
 import vn.gov.cic.cicorderservice.shared.enumeration.InquiryType;
 import vn.gov.cic.cicorderservice.shared.enumeration.ProvisionStatus;
 import vn.gov.cic.cicorderservice.shared.enumeration.SubjectType;
@@ -506,7 +506,7 @@ public class InquiryOrderApplicationServiceImpl implements InquiryOrderApplicati
         }
 
         @Override
-        public void transferTo(java.io.File dest) throws IOException {
+        public void transferTo(java.io.File dest) {
             throw new UnsupportedOperationException("File transfer is not supported");
         }
     }

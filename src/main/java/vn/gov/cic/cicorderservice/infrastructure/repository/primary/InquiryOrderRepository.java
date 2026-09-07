@@ -1,4 +1,4 @@
-package vn.gov.cic.cicorderservice.domain.repository.primary;
+package vn.gov.cic.cicorderservice.infrastructure.repository.primary;
 
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.query.Param;
